@@ -1,0 +1,12 @@
+Product,Source type,URL,Fields supported / notes
+MSI Cyborg 15 A13UC MPN 9S7-15K112-2423,Retailer exact-SKU specification,https://www.techlandbd.com/msi-cyborg-15-black-edition-a13uc-core-i5-13420h-gaming-laptop,"CPU, RAM, storage, GPU, display, ports, network, battery, adapter, physical dimensions, OS; retailer-specific configuration"
+MSI Cyborg 15 A13U family,Manufacturer family specification,https://www.msi.com/Laptop/Cyborg-15-A13UX/Specification,MSI family page; suffix variants differ.
+MSI Cyborg 15 A13UC,Second retailer cross-check,https://www.startech.com.bd/msi-cyborg-15-black-edition-a13uc-core-i5-laptop,Key advertised CPU/RAM/storage/GPU/display/MPN cross-check.
+HP ZBook Firefly 14 G11,Manufacturer specifications,https://support.hp.com/gb-en/document/ish_10284082-10284129-16,"Family options: CPU, memory, graphics, display, storage, ports, WLAN; product number needed."
+HP EliteBook 860 16 G10,Manufacturer specifications,https://support.hp.com/ua-uk/document/ish_7775137-7775189-16?fallbackLocale=us-en&validated=true,"Family options: CPU, memory, graphics, display, storage, ports; product number needed."
+Lenovo ThinkPad X1 Carbon 5th Gen,Lenovo PSREF,https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_5th_Gen/ThinkPad_X1_Carbon_5th_Gen_Spec.PDF,"Platform variants, CPU, RAM, graphics, display, storage, ports, wireless."
+Lenovo ThinkPad T460s,Lenovo PSREF,https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T460s/ThinkPad_T460s_Spec.PDF,"Platform variants, CPU, memory, graphics, display, storage, ports, battery."
+ASUS ROG Azoth X,Manufacturer specifications,https://rog.asus.com/keyboards/keyboards/aura-rgb/rog-azoth-x/spec/,"Switch, connectivity, lighting, report rate, cable, dimensions, weight, colour."
+Logitech G PRO X2 SUPERSTRIKE,Manufacturer product page,https://www.logitechg.com/en-us/shop/p/pro-x2-superstrike-mouse,"HITS technology, model identity, official product details."
+Logitech G PRO X2 SUPERSTRIKE,Independent review specification reference,https://www.tomshardware.com/peripherals/gaming-mice/logitech-g-pro-x2-superstrike-review,Supplementary published performance/physical figures; not substituted for OEM data.
+ASUS ROG Kithara,Manufacturer specifications,https://rog.asus.com/in/headsets-audio/headsets/3-5mm-headsets/rog-kithara/spec/,"Driver, response, impedance, microphone, connectivity, physical attributes, accessories."

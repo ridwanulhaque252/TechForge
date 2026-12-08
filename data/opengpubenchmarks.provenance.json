@@ -1,0 +1,14 @@
+{
+  "agent": "v34",
+  "source": "https://opengpubenchmarks.com",
+  "fetchedAt": "2026-12-05T15:26:14.502Z",
+  "datasetGeneratedAt": "2026-11-22T19:52:37.110117+00:00",
+  "schemaVersion": "0.22",
+  "releaseVersion": "1.20.0.0",
+  "commit": "e054676c28ab",
+  "licence": "CC-BY-4.0",
+  "attribution": "Open GPU Benchmarks",
+  "records": 271,
+  "gpusWithRecords": 3,
+  "gpusListed": 7
+}

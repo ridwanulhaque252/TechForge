@@ -1,0 +1,5 @@
+{
+  "release": "v34.1",
+  "note": "Minimum Lighthouse scores for CI. Performance is noisy (about +-10 between runs), so keep it low and raise it as the app gets faster.",
+  "minScores": { "performance": 15, "accessibility": 90, "best-practices": 90, "seo": 95 }
+}

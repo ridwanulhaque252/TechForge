@@ -1,0 +1,31 @@
+{
+  "name": "techforge",
+  "version": "34.1.0",
+  "description": "TechForge v34.1 - hardware catalogue, PC builder and benchmark planner: single-file app plus build, QA and automation tooling",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "qa": "python tools/qa.py dist/TechForge_v34.1_Full_Product_Specifications.html qa-out",
+    "profile": "python tools/profile.py dist/TechForge_v34.1_Full_Product_Specifications.html",
+    "health": "node tools/api-health.mjs",
+    "test:failover": "python tools/test_failover.py dist/TechForge_v34.1_Full_Product_Specifications.html",
+    "bench": "node tools/bench-agent.mjs",
+    "test:bench-agent": "node tools/test-bench-agent.mjs",
+    "test:bench-fallback": "python tools/test_bench_fallback.py dist/TechForge_v34.1_Full_Product_Specifications.html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dompurify": "3.5.1",
+    "tailwindcss": "3.4.17"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "6.4.0",
+    "lighthouse": "12.8.2"
+  },
+  "private": true,
+  "techforgeRelease": "v34.1",
+  "engines": {
+    "node": ">=20"
+  }
+}
