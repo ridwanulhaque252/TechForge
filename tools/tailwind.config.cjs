@@ -1,4 +1,4 @@
-// TechForge v34.1 - Tailwind build config (mirrors the inline config the old CDN version used).
+// TechForge v35 - Tailwind build config (mirrors the inline config the old CDN version used).
 module.exports = {
   content: ['./build/content.html', './tools/safelist.txt'],
   darkMode: 'class',

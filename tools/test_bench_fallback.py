@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""TechForge v34.1 - benchmark data fallback test (real Chromium, simulated outages).
-Usage: python tools/test_bench_fallback.py dist/TechForge_v34.1_Full_Product_Specifications.html
+"""TechForge v35 - benchmark data fallback test (real Chromium, simulated outages).
+Usage: python tools/test_bench_fallback.py dist/TechForge_v35_Full_Product_Specifications.html
 Checks the chain live -> copy saved in the browser -> copy bundled in the release, and that poisoned or
 mislicensed data is rejected (never displayed, never saved over the good copy)."""
 import json, pathlib, re, sys

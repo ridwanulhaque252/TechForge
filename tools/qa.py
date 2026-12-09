@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""TechForge v34.1 - QA runner (real Chromium via Playwright).
-Usage: python tools/qa.py dist/TechForge_v34.1_Full_Product_Specifications.html [outdir]
+"""TechForge v35 - QA runner (real Chromium via Playwright).
+Usage: python tools/qa.py dist/TechForge_v35_Full_Product_Specifications.html [outdir]
 Checks: load errors, CSP violations, page titles, missing Tailwind classes, horizontal overflow on
 phone/tablet/desktop in dark+light, click-through smoke test, XSS probes, basic load timings."""
 import json, pathlib, re, sys, time
 from playwright.sync_api import sync_playwright
 
-VERSION = 'v34.1'
+VERSION = 'v35'
 html = pathlib.Path(sys.argv[1]).resolve()
 out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else 'qa-out'); out.mkdir(exist_ok=True)
 FA = pathlib.Path('node_modules/@fortawesome/fontawesome-free')

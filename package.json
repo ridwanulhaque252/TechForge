@@ -1,16 +1,18 @@
 {
   "name": "techforge",
-  "version": "34.1.0",
-  "description": "TechForge v34.1 - hardware catalogue, PC builder and benchmark planner: single-file app plus build, QA and automation tooling",
+  "version": "35.0.0",
+  "description": "TechForge v35 - hardware catalogue, PC builder and benchmark planner: single-file app plus build, QA and automation tooling",
   "scripts": {
     "build": "node tools/build.mjs",
-    "qa": "python tools/qa.py dist/TechForge_v34.1_Full_Product_Specifications.html qa-out",
-    "profile": "python tools/profile.py dist/TechForge_v34.1_Full_Product_Specifications.html",
+    "qa": "python tools/qa.py dist/TechForge_v35_Full_Product_Specifications.html qa-out",
+    "profile": "python tools/profile.py dist/TechForge_v35_Full_Product_Specifications.html",
     "health": "node tools/api-health.mjs",
-    "test:failover": "python tools/test_failover.py dist/TechForge_v34.1_Full_Product_Specifications.html",
+    "test:failover": "python tools/test_failover.py dist/TechForge_v35_Full_Product_Specifications.html",
     "bench": "node tools/bench-agent.mjs",
     "test:bench-agent": "node tools/test-bench-agent.mjs",
-    "test:bench-fallback": "python tools/test_bench_fallback.py dist/TechForge_v34.1_Full_Product_Specifications.html"
+    "test:bench-fallback": "python tools/test_bench_fallback.py dist/TechForge_v35_Full_Product_Specifications.html",
+    "test:lazy": "python tools/test_lazy_tabs.py dist/TechForge_v35_Full_Product_Specifications.html",
+    "test:history": "python tools/test_bench_history.py dist/TechForge_v35_Full_Product_Specifications.html"
   },
   "keywords": [],
   "author": "",
@@ -24,7 +26,7 @@
     "lighthouse": "12.8.2"
   },
   "private": true,
-  "techforgeRelease": "v34.1",
+  "techforgeRelease": "v35",
   "engines": {
     "node": ">=20"
   }

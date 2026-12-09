@@ -1,4 +1,4 @@
-/* TechForge v34.1 runtime. Inlined by tools/build.mjs before every other script.
+/* TechForge v35 runtime. Inlined by tools/build.mjs before every other script.
    1) Safe actions: replaces inline onclick/oninput/... with a strict, allow-listed call parser (no eval).
    2) HTML chokepoint: every innerHTML / insertAdjacentHTML / outerHTML write is sanitised by DOMPurify. */
 (function () {
@@ -103,7 +103,7 @@
       for (var el = ev.target; el && el.nodeType === 1; el = el.parentElement) {
         var code = el.getAttribute('data-tf-on-' + type), calls = null;
         if (code == null) continue;
-        try { calls = parse(code, el, ev); } catch (e) { console.warn('[TechForge v34.1] blocked inline action:', code.slice(0, 80), '-', e.message); }
+        try { calls = parse(code, el, ev); } catch (e) { console.warn('[TechForge v35] blocked inline action:', code.slice(0, 80), '-', e.message); }
         if (calls) calls.forEach(function (c) { c[0].apply(window, c[1]); });
         if (ev.cancelBubble) break;
       }

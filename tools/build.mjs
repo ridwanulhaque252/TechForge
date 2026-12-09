@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// TechForge v34.1 - build pipeline.   Usage: node tools/build.mjs
-// src/techforge.source.html -> dist/TechForge_v34.1_Full_Product_Specifications.html
+// TechForge v35 - build pipeline.   Usage: node tools/build.mjs
+// src/techforge.source.html -> dist/TechForge_v35_Full_Product_Specifications.html
 // (1) compiles Tailwind locally (no CDN)  (2) turns inline onclick/oninput/... into safe delegated actions
-// (3) inlines DOMPurify + the v34.1 runtime  (4) writes a CSP with per-script SHA-256 hashes
+// (3) inlines DOMPurify + the v35 runtime  (4) writes a CSP with per-script SHA-256 hashes
 //     => script-src no longer needs 'unsafe-inline' or 'unsafe-eval'.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
-const VERSION = 'v34.1';
+const VERSION = 'v35';
 const OUT = `dist/TechForge_${VERSION}_Full_Product_Specifications.html`;
 const fail = (m) => { console.error('BUILD FAILED: ' + m); process.exit(1); };
 const sha = (t) => createHash('sha256').update(t).digest('base64');
@@ -34,7 +34,7 @@ const report = { version: VERSION };
   const css = readFileSync('build/tw.out.css', 'utf8');
   report.tailwindCssBytes = css.length;
   // appended last in <head>, exactly where the CDN used to inject its styles (keeps the cascade identical)
-  html = html.replace('</head>', () => `<style id="tf-tailwind-v34.1">${css}</style>\n</head>`);
+  html = html.replace('</head>', () => `<style id="tf-tailwind-v35">${css}</style>\n</head>`);
 }
 
 // 2. inline handlers -> data-tf-on-* (executed by the runtime's strict, allow-listed parser)
@@ -72,7 +72,7 @@ const allow = new Set(['tfSetValue', 'tfCopyValue', 'tfScrollIntoView', 'tfKeyEn
   const m = html.match(metaRe);
   if (!m) fail('CSP meta not found');
   const csp0 = m[0].match(/content="([^"]+)"/)[1];
-  html = html.replace(metaRe, () => `__CSP__\n<script id="tf-dompurify">${purify}</script>\n<script id="tf-v34.1-runtime">${rt}</script>`);
+  html = html.replace(metaRe, () => `__CSP__\n<script id="tf-dompurify">${purify}</script>\n<script id="tf-v35-runtime">${rt}</script>`);
   const hashes = [...new Set([...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((x) => `'sha256-${sha(x[1])}'`))];
   const csp = csp0.replace(/script-src[^;]*/, `script-src 'self' ${hashes.join(' ')}`);
   html = html.replace('__CSP__', () => `<meta http-equiv="Content-Security-Policy" content="${csp}">`);

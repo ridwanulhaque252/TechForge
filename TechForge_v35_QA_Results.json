@@ -1,0 +1,161 @@
+{
+  "release": "TechForge v35",
+  "html_bytes": 1470411,
+  "sha256": "4bacdf28c3ac6423c60660ba888d9880746d43ea3ec36e1c223a06d4dc79547e",
+  "tested_with": "real headless Chromium (Playwright), Lighthouse 12 and Node; network simulated, sandbox has no internet",
+  "change": [
+    "benchmark history: every simulation saved in IndexedDB (newest 30) as a read-only snapshot; survives clearing a build, reload and tab close",
+    "Laptops, Peripherals and IoT tabs drawn on first visit; page elements on the first screen 6,670 to 1,806; identical to the eager build after the first visit",
+    "two install-time renders (layers v20 and v23) skip while their tab is hidden"
+  ],
+  "qa": {
+    "version": "v35",
+    "file": "TechForge_v35_Full_Product_Specifications.html",
+    "timings_cold_load": {
+      "domContentLoadedMs": 378,
+      "loadMs": 393,
+      "fcpMs": 256,
+      "longTaskBlockingMs": 0
+    },
+    "initial_title": "TechForge",
+    "csp_script_src_unsafe": false,
+    "csp_script_src_hashes": 36,
+    "titles": {
+      "desktop": "TechForge \u00b7 Desktop PC Builder",
+      "laptop": "TechForge \u00b7 Laptops",
+      "peripherals": "TechForge \u00b7 Peripherals",
+      "iot": "TechForge \u00b7 IoT Lab",
+      "studio": "TechForge \u00b7 Lab & Workstation Studio",
+      "stores": "TechForge \u00b7 Store Finder",
+      "notes": "TechForge \u00b7 Notes",
+      "mybuilds": "TechForge \u00b7 My Builds"
+    },
+    "titles_ok": true,
+    "tailwind_classes_without_css": [],
+    "overflow": {},
+    "smoke_interactions": 88,
+    "csp_violations_normal_use": [],
+    "xss_probe": {
+      "sanitised": true,
+      "evalBlocked": false,
+      "functionBlocked": false,
+      "html": "<img src=\"x\"><svg></svg><a>x</a><button id=\"xb\" data-tf-on-click=\"alert(1)\">b</button><a>y</a><a>z</a><svg></svg><details open=\"\"><input></details><img src=\"x\">",
+      "scriptsExecuted": 0,
+      "alertShown": false
+    },
+    "dompurify_removed_in_normal_use": [
+      "<iframe>",
+      "<math>",
+      "<script>",
+      "@autofocus on <input>",
+      "@href on <a>",
+      "@onerror on <img>",
+      "@onfocus on <input>",
+      "@onload on <svg>",
+      "@ontoggle on <details>"
+    ],
+    "csp_violations_from_xss_probe_only": [
+      "script-src-attr | inline |  | "
+    ],
+    "local_request_failures": [
+      "file:///home/claude/techforge/dist/x net::ERR_FILE_NOT_FOUND"
+    ],
+    "external_requests_attempted": [
+      "https://fonts.googleapis.com/css2",
+      "https://laptoppartfinder.com/api/models",
+      "https://littlebirdelectronics.com.au/public-api/v1/products",
+      "https://opengpubenchmarks.com/api/v1/dashboard.json",
+      "https://pricelists.org/api/v1/search"
+    ],
+    "console_problems": [
+      "error: Executing inline event handler violates the following Content Security Policy directive 'script-src 'self' 'sha256-2VBAxaLIuldeadz3Wsn+za46KhinyeOztrbyq4uJWXs='",
+      "error: Failed to load resource: net::ERR_FAILED",
+      "error: Failed to load resource: net::ERR_FILE_NOT_FOUND",
+      "warning: [TechForge v35] blocked inline action: alert(1) - action not allowed: alert"
+    ],
+    "page_errors": []
+  },
+  "lazy_tabs_test": "7 checks passed: lazy leaves the 3 tabs unrendered at start, 1806 vs 6670 elements, identical elements/text/actions to eager after first visit, no page errors",
+  "benchmark_history_test": "13 checks passed incl. clearing the build keeps history, survives reload, read-only view without buttons or action attributes, no duplicate ids, delete/clear, lab/workstation runs saved, poisoned IndexedDB content cannot run code",
+  "store_finder_failover_test": {
+    "search1_listing_shown": true,
+    "search1_server_order": [
+      "osm.fr",
+      "kumi",
+      "main",
+      "vk"
+    ],
+    "main_still_hanging_when_vk_won": true,
+    "status_line_names_server": true,
+    "health_remembered": {
+      "overpass.openstreetmap.fr": [
+        "fail"
+      ],
+      "overpass.kumi.systems": [
+        "fail"
+      ],
+      "maps.mail.ru": [
+        "ok"
+      ],
+      "overpass-api.de": [
+        "fail"
+      ]
+    },
+    "search2_listing_shown": true,
+    "search2_server_order": [
+      "vk"
+    ],
+    "seconds": [
+      5.1,
+      0.3
+    ],
+    "page_errors": [],
+    "PASS": true
+  },
+  "benchmark_fallback_test": "9 scenarios passed",
+  "benchmark_agent_tests": "14 passed",
+  "startup_profile": "largest named function at startup is now 22 ms inclusive (v34.1: IoT/Laptops/Peripherals renders 30-60 ms each plus 62 ms catalogue buttons); cold load 378 ms, long-task blocking 0 ms in the sandbox",
+  "lighthouse_simulated_mid_range_phone_slow_4g": {
+    "v33_run": {
+      "performance": 27,
+      "total_blocking_time": "2,400 ms",
+      "dom_size": 6620,
+      "main_thread": "7.3 s",
+      "bootup": "3.1 s"
+    },
+    "v35_local_server_no_compression": {
+      "scores": {
+        "performance": 48,
+        "accessibility": 96,
+        "best-practices": 93,
+        "seo": 100
+      },
+      "tbt": "310 ms",
+      "dom_size": "1,782 elements",
+      "main_thread": "3.4 s",
+      "bootup": "1.2 s",
+      "fcp": "8.6 s",
+      "tti": "9.5 s"
+    },
+    "v35_gzip_like_real_hosting_412KB": {
+      "performance": 49,
+      "fcp": "3.5 s",
+      "lcp": "3.9 s",
+      "tbt": "400 ms",
+      "cls": "0.549",
+      "tti": "4.2 s"
+    },
+    "next_findings": [
+      "layout shift 0.55 on the compressed run (content inserted late on the PC Builder page)",
+      "36 percent legible text on phones (many 10-11 px labels)",
+      "touch target size (15 links)",
+      "external fonts/CDN blocked in the sandbox inflate console errors"
+    ]
+  },
+  "not_verified": [
+    "GitHub workflows still never executed by me (the user is running them)",
+    "Safari/Firefox",
+    "real-device performance",
+    "Lighthouse numbers vary +-10 between runs"
+  ]
+}

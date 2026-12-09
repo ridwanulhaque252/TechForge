@@ -8548,7 +8548,7 @@ window.addEventListener('load',()=>{try{renderGenreChoices();renderBenchmarkGame
   iot_mp1584:{source:'https://www.monolithicpower.com/en/mp1584.html',specs:{'Function':'High-frequency synchronous? buck-converter family; confirm exact MP1584 revision/data sheet','Input range':'4.5–28 V for MP1584EN device family','Switching frequency':'1.5 MHz nominal','Output':'Adjustable step-down module; common carrier board specs are not identical','Current / thermal':'3 A device peak/current-class claim is condition-dependent; small module thermal limits are often lower'},note:'Check the exact MP1584 chip and carrier schematic; low-cost miniature modules often have limited continuous output current and cooling.'}
  };
  IOT_STATIC_CATALOG.forEach(item=>{const x=extra[item.id];if(!x)return;item.specs=x.specs;item.catalogueStatusNote=x.note;item.catalogueStatus=x.source?'manufacturer-source-linked':'variant-specific';if(x.source)item.manufacturerSource=x.source;});
- try{window.renderIoTView?.();}catch(e){console.warn('Extended IoT spec rendering:',e);}
+ try{if(!document.getElementById('view-iot')?.classList.contains('hidden'))window.renderIoTView?.();}catch(e){console.warn('Extended IoT spec rendering:',e);}  /* v35: skipped while the tab is hidden; the first visit draws it */
 })();
 </script>
 
@@ -8929,7 +8929,7 @@ window.addEventListener('load',()=>{try{renderGenreChoices();renderBenchmarkGame
    };
  }
  // Re-render once the audited specs have been merged, allowing the existing compact-card renderer to rebuild its preview.
- try{if(typeof window.renderLaptopsView==='function')window.renderLaptopsView();}catch(e){console.warn('TechForge laptop catalogue refresh:',e);}
+ try{if(typeof window.renderLaptopsView==='function'&&!document.getElementById('view-laptop')?.classList.contains('hidden'))window.renderLaptopsView();}catch(e){console.warn('TechForge laptop catalogue refresh:',e);}  /* v35: skipped while the tab is hidden; the first visit draws it */
  window.tfV23LaptopSpecsSelfTest=function(){
    const items=pool();const sample=items.find(x=>x.id==='lap_asus_tufa14');
    return {catalogueRecords:items.length,auditedRecordsMerged:DATA.records.length,tufA14Fields:Object.keys(sample?.specs||{}).length,tufA14Cooling:!!sample?.specs?.Cooling,tufA14KeyFeatures:!!sample?.specs?.['Key features'],fullSpecsButton:!!document.querySelector('#laptop-cards-grid [data-v21-open-details]'),detailPageFullscreenStyle:!!document.querySelector('#tf-v23-laptop-full-page-styles')?.textContent.includes('height:100vh')};
@@ -10481,6 +10481,145 @@ document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.
 var mo=new MutationObserver(function(){if(touched)sync();});
 document.querySelectorAll('[id^="view-"]').forEach(function(v){mo.observe(v,{attributes:true,attributeFilter:['class']});});
 document.title=BASE;
+})();
+</script>
+<script id="tf-v35-bench-history">
+(function () {
+  'use strict';
+  // v35: every benchmark simulation is saved in this browser (IndexedDB, newest 30) as a read-only snapshot of the
+  // report exactly as it was shown. Clearing or changing the build, reloading, or closing the tab never deletes it.
+  var KEY = 'bench-history-v1', MAX = 30, DB = 'techforge-cache', STORE = 'kv';
+  var entries = [], loaded = false, lastTs = '', timer = null, boxes = {}, viewing = {};
+  var TARGETS = { games: 'Games', engine: 'Game engines', creative: 'Creative apps', dev: 'Developer tools', server: 'Servers' };
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function idb() { return new Promise(function (res, rej) { try { var q = indexedDB.open(DB, 1); q.onupgradeneeded = function () { q.result.createObjectStore(STORE); }; q.onsuccess = function () { res(q.result); }; q.onerror = function () { rej(q.error); }; } catch (e) { rej(e); } }); }
+  function idbGet() { return idb().then(function (db) { return new Promise(function (res, rej) { var q = db.transaction(STORE).objectStore(STORE).get(KEY); q.onsuccess = function () { res(q.result); }; q.onerror = function () { rej(q.error); }; }); }).catch(function () { return undefined; }); }
+  function idbPut(v) { return idb().then(function (db) { return new Promise(function (res, rej) { var tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(v, KEY); tx.oncomplete = res; tx.onerror = function () { rej(tx.error); }; }); }); }
+  function save() { return idbPut(entries).catch(function () { entries = entries.slice(0, Math.max(1, Math.floor(entries.length / 2))); return idbPut(entries).catch(function () {}); }); }
+  function inert(html) {  // a saved result is read-only: whatever is in storage, no buttons, forms or action attributes reach the page
+    var t = document.createElement('template'); t.innerHTML = html;
+    var box = document.createElement('div'); box.appendChild(t.content.cloneNode(true));
+    box.querySelectorAll('button,form,input,select,textarea,iframe,object,embed,script').forEach(function (n) { n.remove(); });
+    box.querySelectorAll('*').forEach(function (n) { Array.prototype.slice.call(n.attributes).forEach(function (at) { if (/^(data-tf-on-|on)/i.test(at.name)) n.removeAttribute(at.name); }); });
+    return box.innerHTML;
+  }
+  function when(ts) { try { return new Date(ts).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); } catch (_) { return String(ts); } }
+  function hwOf(sim) { var c = sim.context || {}; if (c.mode === 'studio') return c.label || c.cpuName || 'Lab / workstation'; return [c.cpuName, c.gpuName].filter(Boolean).join(' + ') || c.label || 'PC build'; }
+  function snapshot(host) {
+    var clone = host.cloneNode(true), src = host.querySelectorAll('canvas'), dst = clone.querySelectorAll('canvas');
+    src.forEach(function (c, i) { try { var img = document.createElement('img'); img.src = c.toDataURL('image/png'); img.alt = 'Chart as saved'; img.className = 'max-w-full h-auto'; dst[i].replaceWith(img); } catch (_) { dst[i].remove(); } });
+    clone.querySelectorAll('button,script').forEach(function (n) { n.remove(); });
+    clone.querySelectorAll('*').forEach(function (n) { n.removeAttribute('id'); ['data-tf-on-click', 'data-tf-on-change', 'data-tf-on-input', 'data-tf-on-submit', 'data-tf-on-keydown'].forEach(function (a) { n.removeAttribute(a); }); });
+    clone.classList.remove('hidden');
+    return clone.innerHTML;
+  }
+  function capture() {
+    var sim = window.tfLastSimulation;
+    if (!loaded || !sim || !sim.timestamp || sim.timestamp === lastTs) return;
+    var mode = sim.context && sim.context.mode === 'studio' ? 'studio' : 'pc';
+    var host = document.getElementById(mode === 'studio' ? 'tf-studio-benchmark-results' : 'benchmark-results-section');
+    if (!host || host.classList.contains('hidden') || !host.innerHTML.trim()) return;
+    lastTs = sim.timestamp;
+    var e = { id: sim.timestamp, ts: sim.timestamp, mode: mode, hw: hwOf(sim), targets: (sim.targets || []).map(function (t) { return TARGETS[t] || String(t); }), baseline: !!sim.guidedBaseline, dataStamp: sim.benchmarkDataGenerated || null, html: snapshot(host) };
+    entries = [e].concat(entries.filter(function (x) { return x.id !== e.id; })).slice(0, MAX);
+    save(); render();
+  }
+  function box(mode) {
+    if (boxes[mode]) return boxes[mode];
+    var anchor = document.getElementById(mode === 'studio' ? 'tf-studio-benchmark-results' : 'benchmark-results-section');
+    if (!anchor) return null;
+    var d = document.createElement('details');
+    d.className = 'bg-white dark:bg-brand-cardDark rounded-2xl p-5 border border-gray-200 dark:border-brand-borderDark shadow-sm mt-6';
+    d.setAttribute('data-tf-bench-history', mode);
+    anchor.insertAdjacentElement('afterend', d); boxes[mode] = d; return d;
+  }
+  function render() {
+    ['pc', 'studio'].forEach(function (mode) {
+      var d = box(mode); if (!d) return;
+      var list = entries.filter(function (e) { return e.mode === mode; });
+      var rows = list.map(function (e) {
+        return `<div class="flex items-start justify-between gap-3 flex-wrap rounded-xl border border-gray-200 dark:border-brand-borderDark bg-gray-50 dark:bg-brand-darkBg p-3">
+          <div class="min-w-0"><div class="text-sm font-semibold text-gray-900 dark:text-white">${esc(when(e.ts))}</div>
+          <div class="text-xs text-gray-600 dark:text-gray-400 break-words">${esc(e.hw)}${e.targets && e.targets.length ? ' &middot; ' + esc(e.targets.join(', ')) : ''}${e.baseline ? ' &middot; guided baseline' : ''}</div></div>
+          <div class="flex gap-2"><button type="button" onclick="tfBenchHistoryView('${mode}','${esc(e.id)}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 whitespace-nowrap">View</button>
+          <button type="button" onclick="tfBenchHistoryDelete('${mode}','${esc(e.id)}')" aria-label="Delete this saved result" class="text-xs px-3 py-1.5 rounded-lg border border-gray-300 dark:border-brand-borderDark text-gray-600 dark:text-gray-300 hover:border-red-400 hover:text-red-500 whitespace-nowrap">Delete</button></div></div>`;
+      }).join('');
+      d.innerHTML = `<summary class="cursor-pointer select-none flex items-center justify-between gap-3 flex-wrap"><span class="text-lg font-bold text-gray-900 dark:text-white"><i class="fa-solid fa-clock-rotate-left text-purple-500 mr-2"></i>Benchmark history</span><span class="text-xs text-gray-600 dark:text-gray-400">${list.length} saved</span></summary>
+        <div class="mt-4 space-y-3"><p class="text-xs text-gray-600 dark:text-gray-400">Every simulation you run is saved in this browser (newest ${MAX}). Clearing or changing your build never deletes them. A saved result is not recalculated: it shows the hardware and the public benchmark data exactly as they were at that moment.</p>
+        ${rows || '<p class="text-sm text-gray-600 dark:text-gray-400">No saved results yet. Run a simulation and it will appear here.</p>'}
+        ${rows ? `<div class="flex justify-end"><button type="button" onclick="tfBenchHistoryClear('${mode}')" class="text-xs px-3 py-1.5 rounded-lg border border-gray-300 dark:border-brand-borderDark text-gray-600 dark:text-gray-300 hover:border-red-400 hover:text-red-500">Clear history</button></div>` : ''}
+        <div data-tf-bench-view class="hidden rounded-xl border border-gray-200 dark:border-brand-borderDark p-4 space-y-4" role="region" aria-label="Saved benchmark result"></div></div>`;
+      if (list.length && !d.hasAttribute('data-seen')) { d.open = true; d.setAttribute('data-seen', '1'); }
+      if (viewing[mode]) window.tfBenchHistoryView(mode, viewing[mode], true);
+    });
+  }
+  window.tfBenchHistoryView = function (mode, id, quiet) {
+    var e = entries.filter(function (x) { return x.id === id && x.mode === mode; })[0], d = boxes[mode];
+    if (!e || !d) { if (viewing[mode] === id) delete viewing[mode]; return; }
+    var v = d.querySelector('[data-tf-bench-view]'); if (!v) return;
+    v.classList.remove('hidden');
+    v.innerHTML = `<div class="flex items-start justify-between gap-3 flex-wrap"><p class="text-xs font-semibold text-amber-700 dark:text-amber-400">Saved result from ${esc(when(e.ts))}. Not recalculated: the hardware and the public benchmark data are exactly as they were then${e.dataStamp ? ' (public data dated ' + esc(String(e.dataStamp).slice(0, 10)) + ')' : ''}.</p><button type="button" onclick="tfBenchHistoryClose('${mode}')" class="text-xs px-3 py-1.5 rounded-lg border border-gray-300 dark:border-brand-borderDark text-gray-600 dark:text-gray-300 hover:border-blue-400 whitespace-nowrap">Close</button></div><div class="space-y-6">${inert(e.html)}</div>`;
+    viewing[mode] = id; if (!quiet) v.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.tfBenchHistoryClose = function (mode) { delete viewing[mode]; var d = boxes[mode], v = d && d.querySelector('[data-tf-bench-view]'); if (v) { v.classList.add('hidden'); v.innerHTML = ''; } };
+  window.tfBenchHistoryDelete = function (mode, id) { entries = entries.filter(function (x) { return !(x.id === id && x.mode === mode); }); if (viewing[mode] === id) delete viewing[mode]; save(); render(); };
+  window.tfBenchHistoryClear = function (mode) { if (!confirm('Delete all saved ' + (mode === 'studio' ? 'lab / workstation' : 'PC') + ' benchmark results from this browser?')) return; entries = entries.filter(function (x) { return x.mode !== mode; }); delete viewing[mode]; save(); render(); };
+  window.tfBenchHistoryState = function () { return { count: entries.length, ids: entries.map(function (x) { return x.id; }) }; };
+  var ready = idbGet().then(function (v) {
+    entries = Array.isArray(v) ? v.filter(function (x) { return x && x.id && typeof x.html === 'string' && (x.mode === 'pc' || x.mode === 'studio'); }).slice(0, MAX) : [];
+    loaded = true; render();
+  });
+  function schedule() { clearTimeout(timer); timer = setTimeout(function () { ready.then(capture); }, 1000); }
+  ['benchmark-results-section', 'tf-studio-benchmark-results'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) new MutationObserver(schedule).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
+})();
+</script>
+
+<script id="tf-v35-lazy-tabs">
+(function () {
+  'use strict';
+  // v35: the Laptops, Peripherals and IoT tabs are drawn the first time they are opened instead of at startup
+  // (the layered code redraws them about 15 times while loading). This guard is the outermost wrapper of their
+  // render functions. Add #eager to the address, or set localStorage techforge-eager=1, to switch it off.
+  try { if (location.hash === '#eager' || localStorage.getItem('techforge-eager') === '1') return; } catch (_) {}
+  var LAZY = { laptop: ['renderLaptopsView'], peripherals: ['renderPeripheralsView'], iot: ['renderIoTView', 'renderIoTMarketSellers', 'runPiSimulation'] };
+  var flushed = {}, skipped = {}, ranNow = {};
+  function visible(tab) { var v = document.getElementById('view-' + tab); return !!v && !v.classList.contains('hidden'); }
+  function flush(tab) {  // first visit: draw the tab through the OUTERMOST functions so every later layer runs too
+    flushed[tab] = true;
+    LAZY[tab].forEach(function (name) {
+      skipped[name] = false;
+      if (!ranNow[name] && typeof window[name] === 'function') { try { window[name](); } catch (e) { console.error(e); } }
+    });
+  }
+  Object.keys(LAZY).forEach(function (tab) {
+    LAZY[tab].forEach(function (name) {
+      var fn = window[name];
+      if (typeof fn !== 'function') return;
+      window[name] = function () {
+        if (!flushed[tab] && !visible(tab)) { skipped[name] = true; return; }
+        ranNow[name] = true;
+        return fn.apply(this, arguments);
+      };
+    });
+  });
+  function watch() {
+    Object.keys(LAZY).forEach(function (tab) {
+      var v = document.getElementById('view-' + tab);
+      if (v) new MutationObserver(function () { if (visible(tab) && !flushed[tab]) flush(tab); }).observe(v, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  var sw = window.switchTab;
+  if (typeof sw === 'function') window.switchTab = function (id) {
+    ranNow = {};
+    var r = sw.apply(this, arguments);
+    if (LAZY[id] && visible(id) && !flushed[id]) flush(id);
+    return r;
+  };
+  window.tfLazyTabsState = function () { return { flushed: Object.assign({}, flushed), skipped: Object.assign({}, skipped) }; };
 })();
 </script>
 </body>

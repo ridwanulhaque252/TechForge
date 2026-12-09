@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TechForge v34.1 - tests for the benchmark data agent. Feeds it good data and deliberately broken data and
+// TechForge v35 - tests for the benchmark data agent. Feeds it good data and deliberately broken data and
 // checks the exit code each time. Usage: node tools/test-bench-agent.mjs
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';

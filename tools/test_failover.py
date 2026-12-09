@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""TechForge v34.1 - Store Finder failover test (real Chromium, simulated outages).
-Usage: python tools/test_failover.py dist/TechForge_v34.1_Full_Product_Specifications.html
+"""TechForge v35 - Store Finder failover test (real Chromium, simulated outages).
+Usage: python tools/test_failover.py dist/TechForge_v35_Full_Product_Specifications.html
 Simulates a bad day on the public map servers: openstreetmap.fr = HTTP 502, kumi = an error page (not JSON),
 overpass-api.de = hangs and never answers, VK Maps = healthy. Checks that results still arrive about 5 s in
 (the 'start the next server if one is slow' rule), that the dead servers are remembered, and that the NEXT

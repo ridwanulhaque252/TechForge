@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TechForge v34.1 - Lighthouse gate. Usage: node tools/lh-gate.mjs lh.json tools/lighthouse-budget.json
+// TechForge v35 - Lighthouse gate. Usage: node tools/lh-gate.mjs lh.json tools/lighthouse-budget.json
 import { readFileSync } from 'node:fs';
 const [, , reportPath = 'lh.json', budgetPath = 'tools/lighthouse-budget.json'] = process.argv;
 const report = JSON.parse(readFileSync(reportPath, 'utf8'));

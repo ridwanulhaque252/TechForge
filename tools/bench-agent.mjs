@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TechForge v34.1 - benchmark data agent (Node 18+).
+// TechForge v35 - benchmark data agent (Node 18+).
 // Downloads the Open GPU Benchmarks dashboard + GPU list, refuses anything that would break TechForge's honesty
 // rules (synthetic data, wrong licence, impossible numbers, truncated downloads), compares with the saved snapshot,
 // and writes a new snapshot plus a human-readable report ONLY when the real data changed.
@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 
-const VERSION = 'v34.1';
+const VERSION = 'v35';
 const URLS = { dashboard: 'https://opengpubenchmarks.com/api/v1/dashboard.json', gpus: 'https://opengpubenchmarks.com/api/v1/gpus.json' };
 const KNOWN_SCHEMAS = new Set(['0.22']);   // a new schema version is let through but flagged for human review
 const MAX_DROP = 0.2;                       // refuse snapshots that lose more than 20% of their records

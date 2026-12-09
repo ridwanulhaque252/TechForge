@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TechForge v34.1 - API health agent (Node 18+).
+// TechForge v35 - API health agent (Node 18+).
 // Usage: node tools/api-health.mjs [--json health.json] [--md health.md]
 // Status: OK = works | WARN = server answered but refused this script (HTTP 403/429), check in the browser |
 //         FAIL = unreachable or broken | INFO = optional candidate, never raises an alarm.
@@ -7,7 +7,7 @@
 import { writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
-const VERSION = 'v34.1';
+const VERSION = 'v35';
 const UA = `TechForge-HealthCheck/${VERSION}`;
 const TIMEOUT_MS = Number(process.env.TF_TIMEOUT_MS) || 12000;
 const FA_URL = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
